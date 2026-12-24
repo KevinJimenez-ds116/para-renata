@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Para Renata 🌙</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(180deg, #060b19 0%, #0f1c3f 45%, #1b2f63 80%, #273c75 100%);
+            color: #f5efe6;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Resplandor ambiental tipo vía láctea / luz de luna */
+        .night-glow {
+            position: fixed;
+            top: -24%;
+            right: -10%;
+            width: 380px;
+            height: 380px;
+            background: radial-gradient(circle, rgba(255, 226, 158, 0.14) 0%, rgba(114, 159, 255, 0.06) 45%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Contenedor del cielo estrellado */
+        .sky {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: #ffffff;
+            border-radius: 50%;
+            animation: twinkle var(--duration) ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% {
+                opacity: var(--min-opacity);
+                transform: scale(0.85);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1.15);
+            }
+        }
+
+        /* Estrellas fugaces */
+        .shooting-star {
+            position: absolute;
+            width: 90px;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), transparent);
+            border-radius: 50%;
+            opacity: 0;
+            transform: rotate(-35deg);
+            animation: shoot 7s ease-in infinite;
+        }
+
+        .shooting-star:nth-child(2) {
+            top: 22%;
+            left: 75%;
+            animation-delay: 3.5s;
+        }
+
+        @keyframes shoot {
+            0% {
+                opacity: 0;
+                transform: translate(0, 0) rotate(-35deg);
+            }
+            5% {
+                opacity: 1;
+            }
+            18% {
+                opacity: 0;
+                transform: translate(-320px, 220px) rotate(-35deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-320px, 220px) rotate(-35deg);
+            }
+        }
+
+        /* Pantalla inicial: Sobre cerrado */
+        .envelope-wrapper {
+            text-align: center;
+            z-index: 2;
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.65s ease;
+        }
+
+        .envelope-wrapper.hidden {
+            opacity: 0;
+            transform: scale(0.88) translateY(-18px);
+            filter: blur(6px);
+            pointer-events: none;
+        }
+
+        .moon-icon {
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+            display: inline-block;
+            filter: drop-shadow(0 0 16px rgba(255, 223, 148, 0.75));
+            animation: floatMoon 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatMoon {
+            from { transform: translateY(0px); }
+            to { transform: translateY(-6px); }
+        }
+
+        .envelope-card {
+            background: rgba(15, 25, 55, 0.55);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 223, 170, 0.3);
+            border-radius: 20px;
+            padding: 36px 28px;
+            max-width: 340px;
+            box-shadow: 0 20px 50px rgba(4, 9, 24, 0.65);
+        }
+
+        .envelope-card h1 {
+            font-family: 'Lora', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #ffdfa8;
+            margin-bottom: 8px;
+        }
+
+        .envelope-card p {
+            font-size: 0.9rem;
+            color: #dbeafe;
+            margin-bottom: 24px;
+            font-weight: 300;
+        }
+
+        .open-btn {
+            background: linear-gradient(135deg, #e09f5a 0%, #c87d3b 100%);
+            color: #fff;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(200, 125, 59, 0.4);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .open-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 12px 28px rgba(224, 159, 90, 0.6);
+        }
+
+        .open-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Carta desplegada con animación fluida */
+        .letter-container {
+            background: linear-gradient(180deg, #fffdf9 0%, #fdf6ec 100%);
+            color: #2c241e;
+            max-width: 480px;
+            width: 100%;
+            border-radius: 18px;
+            padding: 34px 28px;
+            box-shadow: 0 25px 60px rgba(3, 8, 22, 0.75), 0 0 35px rgba(255, 223, 168, 0.18);
+            border-top: 6px solid #d48c46;
+            z-index: 3;
+            display: none;
+        }
+
+        .letter-container.visible {
+            display: block;
+            animation: unfoldPaper 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes unfoldPaper {
+            0% {
+                opacity: 0;
+                transform: translateY(38px) scale(0.94);
+                filter: blur(4px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        .letter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e6d7c3;
+            padding-bottom: 14px;
+            margin-bottom: 20px;
+            opacity: 0;
+        }
+
+        .letter-container.visible .letter-header {
+            animation: fadeInLine 0.7s ease forwards 0.25s;
+        }
+
+        .letter-date {
+            font-size: 0.8rem;
+            color: #8c7865;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .letter-body {
+            font-family: 'Lora', serif;
+            font-size: 1.05rem;
+            line-height: 1.78;
+            color: #362c25;
+            margin-bottom: 24px;
+        }
+
+        .letter-body p {
+            margin-bottom: 16px;
+            opacity: 0;
+            transform: translateY(12px);
+        }
+
+        /* Aparición escalonada de cada párrafo */
+        .letter-container.visible .letter-body p:nth-child(1) {
+            animation: fadeInLine 0.8s ease forwards 0.45s;
+        }
+
+        .letter-container.visible .letter-body p:nth-child(2) {
+            animation: fadeInLine 0.8s ease forwards 0.85s;
+        }
+
+        .letter-container.visible .letter-body p:nth-child(3) {
+            animation: fadeInLine 0.8s ease forwards 1.25s;
+        }
+
+        .highlight {
+            color: #b56522;
+            font-weight: 600;
+        }
+
+        .letter-footer {
+            text-align: right;
+            font-family: 'Lora', serif;
+            font-style: italic;
+            color: #6e5a49;
+            font-size: 0.98rem;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .letter-container.visible .letter-footer {
+            animation: fadeInLine 0.8s ease forwards 1.6s;
+        }
+
+        @keyframes fadeInLine {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Destellos dorados al abrir la carta */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 1rem;
+            z-index: 4;
+            animation: floatSparkle 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes floatSparkle {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(0.6);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(1.2);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="night-glow"></div>
+<div class="sky" id="sky">
+    <div class="shooting-star" style="top: 12%; left: 85%;"></div>
+    <div class="shooting-star"></div>
+</div>
+
+<!-- Vista 1: Sobre cerrado -->
+<div class="envelope-wrapper" id="envelope">
+    <div class="envelope-card">
+        <div class="moon-icon">🌙</div>
+        <h1>Para Renata</h1>
+        <p>One final token…</p>
+        <button class="open-btn" onclick="openLetter(event)">Abrir</button>
+    </div>
+</div>
+
+<!-- Vista 2: Carta abierta -->
+<div class="letter-container" id="letter">
+    <div class="letter-header">
+        <span class="letter-date">31 de diciembre, 2026</span>
+        <span>🌙</span>
+    </div>
+    <div class="letter-body">
+        <p>
+            Renata, durante el año viví experiencias increíbles, fui a lugares asombrosos y probé cosas riquísimas, pero todo quedó en segundo plano cuando apareció <span class="highlight">ese color canela tentación tuyo</span>.
+        </p>
+        <p>
+            Llegaste de sorpresa, así sin esperarlo, a darle un giro de 180° a mi mundo y le diste un sabor único a este año.
+        </p>
+        <p>
+            Aunque nunca hay una certeza en nada, sin duda fuiste algo muy bonito; gracias por existir, chaparrita jajaja.
+        </p>
+    </div>
+    <div class="letter-footer">
+        Feliz Año Nuevo ✨<br>
+        — Axel
+    </div>
+</div>
+
+<script>
+    // Generar cielo estrellado dinámico
+    const sky = document.getElementById('sky');
+    const starCount = 95;
+    const starColors = ['#ffffff', '#fff4d6', '#dbeafe', '#ffe8b3'];
+
+    for (let i = 0; i < starCount; i++) {
+        const star = document.createElement('div');
+        star.classList.add('star');
+
+        const size = Math.random() * 2.5 + 1;
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.top = `${Math.random() * 100}%`;
+        star.style.left = `${Math.random() * 100}%`;
+        star.style.background = starColors[Math.floor(Math.random() * starColors.length)];
+
+        if (size > 2.4) {
+            star.style.boxShadow = '0 0 6px rgba(255, 255, 255, 0.8)';
+        }
+
+        star.style.setProperty('--duration', `${Math.random() * 3 + 2}s`);
+        star.style.setProperty('--min-opacity', `${Math.random() * 0.4 + 0.15}`);
+        star.style.animationDelay = `${Math.random() * 4}s`;
+
+        sky.appendChild(star);
+    }
+
+    function createSparkles(x, y) {
+        const symbols = ['✨', '✦', '⋆', '✨'];
+        for (let i = 0; i < 14; i++) {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            sparkle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            sparkle.style.left = `${x}px`;
+            sparkle.style.top = `${y}px`;
+            sparkle.style.color = i % 2 === 0 ? '#ffdfa8' : '#ffffff';
+
+            const angle = (Math.PI * 2 * i) / 14;
+            const distance = 60 + Math.random() * 90;
+            sparkle.style.setProperty('--tx', `${Math.cos(angle) * distance}px`);
+            sparkle.style.setProperty('--ty', `${Math.sin(angle) * distance - 30}px`);
+
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 1600);
+        }
+    }
+
+    function openLetter(e) {
+        const envelope = document.getElementById('envelope');
+        const letter = document.getElementById('letter');
+
+        // Posición del botón para soltar destellos
+        const rect = e.target.getBoundingClientRect();
+        createSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+        envelope.classList.add('hidden');
+        setTimeout(() => {
+            envelope.style.display = 'none';
+            letter.classList.add('visible');
+        }, 550);
+    }
+</script>
+
+</body>
+</html>
